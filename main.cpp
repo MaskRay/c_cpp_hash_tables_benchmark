@@ -996,6 +996,59 @@ static_assert( check_shim_against_blueprint< SHIM_16, BLUEPRINT_16 > );
 #endif
 #endif
 
+#ifdef SHIM_17
+#include STRINGIFY( shims/SHIM_17/shim.h )
+static_assert( check_shim< SHIM_17 > );
+#ifdef BLUEPRINT_1
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_1 > );
+#endif
+#ifdef BLUEPRINT_2
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_2 > );
+#endif
+#ifdef BLUEPRINT_3
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_3 > );
+#endif
+#ifdef BLUEPRINT_4
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_4 > );
+#endif
+#ifdef BLUEPRINT_5
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_5 > );
+#endif
+#ifdef BLUEPRINT_6
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_6 > );
+#endif
+#ifdef BLUEPRINT_7
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_7 > );
+#endif
+#ifdef BLUEPRINT_8
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_8 > );
+#endif
+#ifdef BLUEPRINT_9
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_9 > );
+#endif
+#ifdef BLUEPRINT_10
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_10 > );
+#endif
+#ifdef BLUEPRINT_11
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_11 > );
+#endif
+#ifdef BLUEPRINT_12
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_12 > );
+#endif
+#ifdef BLUEPRINT_12
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_12 > );
+#endif
+#ifdef BLUEPRINT_14
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_14 > );
+#endif
+#ifdef BLUEPRINT_15
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_15 > );
+#endif
+#ifdef BLUEPRINT_16
+static_assert( check_shim_against_blueprint< SHIM_17, BLUEPRINT_16 > );
+#endif
+#endif
+
 // Random number generator.
 std::default_random_engine random_number_generator( std::chrono::steady_clock::now().time_since_epoch().count() );
 
@@ -1695,6 +1748,9 @@ template< typename blueprint, benchmark_ids benchmark_id > void graph_out( std::
   #ifdef SHIM_16
   graph_shim_styling_out< SHIM_16, blueprint, benchmark_id >( file );
   #endif
+  #ifdef SHIM_17
+  graph_shim_styling_out< SHIM_17, blueprint, benchmark_id >( file );
+  #endif
 
   // Output the ideal graph y-axis scale for each plot.
   // This requires outputting the scale styling in increasing order so that the graph's scale is ultimately determined
@@ -1801,6 +1857,12 @@ template< typename blueprint, benchmark_ids benchmark_id > void graph_out( std::
     max_adjusted_average_result< SHIM_16, blueprint, benchmark_id >()
   );
   #endif
+  #ifdef SHIM_17
+  max_results.emplace_back(
+    plot_id< SHIM_17, blueprint, benchmark_id >(),
+    max_adjusted_average_result< SHIM_17, blueprint, benchmark_id >()
+  );
+  #endif
 
   std::sort(
     max_results.begin(),
@@ -1880,6 +1942,9 @@ template< typename blueprint, benchmark_ids benchmark_id > void graph_out( std::
   #endif
   #ifdef SHIM_16
   graph_shim_label_out< SHIM_16, blueprint, benchmark_id >( file );
+  #endif
+  #ifdef SHIM_17
+  graph_shim_label_out< SHIM_17, blueprint, benchmark_id >( file );
   #endif
 
   // Output the actual graph.
@@ -1963,6 +2028,9 @@ template< typename blueprint, benchmark_ids benchmark_id > void graph_out( std::
   #endif
   #ifdef SHIM_16
   graph_shim_plot_out< SHIM_16, blueprint, benchmark_id >( file );
+  #endif
+  #ifdef SHIM_17
+  graph_shim_plot_out< SHIM_17, blueprint, benchmark_id >( file );
   #endif
 
   // Finish up.
@@ -2179,6 +2247,9 @@ void heatmap_row_out( std::ofstream &file, unsigned int row, double cell_width )
   #ifdef SHIM_16
   lowest_total = std::min( total_adjusted_average_result< SHIM_16, blueprint, benchmark_id >(), lowest_total );
   #endif
+  #ifdef SHIM_17
+  lowest_total = std::min( total_adjusted_average_result< SHIM_17, blueprint, benchmark_id >(), lowest_total );
+  #endif
 
   double center_y = 44 + ( row + 0.5 ) * 32 + 1;
 
@@ -2235,6 +2306,9 @@ void heatmap_row_out( std::ofstream &file, unsigned int row, double cell_width )
   #endif
   #ifdef SHIM_16
   heatmap_cell_out< SHIM_16, blueprint, benchmark_id >( file, row, col++, cell_width, lowest_total );
+  #endif
+  #ifdef SHIM_17
+  heatmap_cell_out< SHIM_17, blueprint, benchmark_id >( file, row, col++, cell_width, lowest_total );
   #endif
 }
 
@@ -2343,6 +2417,9 @@ void heatmap_out( std::ofstream &file )
   ++cell_cols;
   #endif
   #ifdef SHIM_16
+  ++cell_cols;
+  #endif
+  #ifdef SHIM_17
   ++cell_cols;
   #endif
 
@@ -2488,6 +2565,9 @@ void heatmap_out( std::ofstream &file )
   #endif
   #ifdef SHIM_16
   heatmap_shim_label_out< SHIM_16 >( file, col++, cell_width );
+  #endif
+  #ifdef SHIM_17
+  heatmap_shim_label_out< SHIM_17 >( file, col++, cell_width );
   #endif
 
   // Output rows.
@@ -2655,6 +2735,9 @@ template< typename blueprint, benchmark_ids benchmark_id > void csv_blueprint_ou
   #ifdef SHIM_16
   csv_shim_out< SHIM_16, blueprint, benchmark_id >( file );
   #endif
+  #ifdef SHIM_17
+  csv_shim_out< SHIM_17, blueprint, benchmark_id >( file );
+  #endif
 }
 
 template< benchmark_ids benchmark_id > void csv_benchmark_out( std::ofstream &file )
@@ -2798,6 +2881,9 @@ int main()
     #endif
     #ifdef SHIM_16
     benchmarks< SHIM_16 >( run );
+    #endif
+    #ifdef SHIM_17
+    benchmarks< SHIM_17 >( run );
     #endif
   }
 

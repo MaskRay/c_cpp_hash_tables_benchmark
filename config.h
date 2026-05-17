@@ -76,4 +76,5 @@
 #define SHIM_13 stc_hmap
 #define SHIM_14 uthash
 #define SHIM_15 verstable
-// #define SHIM_15
+#define SHIM_16 llvm_densemap // LLVM ADT DenseMap, upstream main (tombstone deletion). No configurable max load factor.
+#define SHIM_17 llvm_densemap_backshift // LLVM ADT DenseMap, backward-shift deletion (Knuth TAOCP 6.4 Algorithm R).
