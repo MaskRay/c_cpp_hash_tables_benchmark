@@ -412,12 +412,12 @@ protected:
   /// Returns the number of buckets to allocate to ensure that the DenseMap can
   /// accommodate \p NumEntries without need to grow().
   unsigned getMinBucketToReserveForEntries(unsigned NumEntries) {
-    // Ensure that "NumEntries * 4 < NumBuckets * 3"
+    // Ensure that "NumEntries * 3 < NumBuckets * 2" (OMC: 2/3 load factor; upstream was *4 < *3).
     if (NumEntries == 0)
       return 0;
     // +1 is required because of the strict inequality.
     // For example, if NumEntries is 48, we need to return 128.
-    return NextPowerOf2(NumEntries * 4 / 3 + 1);
+    return NextPowerOf2(NumEntries * 3 / 2 + 1);
   }
 
   // Move key/value from Other to *this.
@@ -578,7 +578,7 @@ private:
     // causing infinite loops in lookup.
     unsigned NewNumEntries = getNumEntries() + 1;
     unsigned NumBuckets = getNumBuckets();
-    if (LLVM_UNLIKELY(NewNumEntries * 4 >= NumBuckets * 3)) {
+    if (LLVM_UNLIKELY(NewNumEntries * 3 >= NumBuckets * 2)) { // OMC: 2/3 max load factor (upstream was 3/4: *4>=*3).
       this->grow(NumBuckets * 2);
       LookupBucketFor(Lookup, TheBucket);
     } else if (LLVM_UNLIKELY(NumBuckets -
